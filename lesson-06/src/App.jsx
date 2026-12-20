@@ -11,7 +11,7 @@ function App() {
   const [page, setPage] = useState("movies");
   const [movieList, setMovieList] = useState(movies);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [query, setQuery] = useState();
+  const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("all");
   const [sortBy, setSortBy] = useState("rating");
 
@@ -23,8 +23,13 @@ function App() {
   if (onlyAvailable) {
     shownMovies = shownMovies.filter(movie => movie.available);
   }
-  if (genre !== "All") {
-    shownMovies = shownMovies.filter(movie => movie.genre === genre);
+  const normalizedGenre = (genre ?? "all").trim().toLowerCase();
+
+  if (normalizedGenre !== "all") {
+    shownMovies = shownMovies.filter((movie) => {
+      const movieGenre = (movie.genre ?? "").trim().toLowerCase();
+      return movieGenre === normalizedGenre;
+    });
   }
   if (text !== "") {
     shownMovies = shownMovies.filter(movie =>
@@ -33,7 +38,7 @@ function App() {
   }
   shownMovies = [...shownMovies].sort(compareMovies);
 
-  const isFiltered = onlyAvailable || genre !== "all" || text !== "";
+  const isFiltered = onlyAvailable || normalizedGenre !== "all" || text !== "";
 
   function compareMovies(a, b) {
     if (sortBy === "year") {
@@ -56,7 +61,7 @@ function App() {
   }
 
   function addMovie(movie) {
-    setMovieList([movie]);
+    setMovieList(prev => [...prev, movie]);
   }
 
   return (
@@ -77,7 +82,7 @@ function App() {
             <div className="toolbar">
               <SearchBar
                 query={query}
-                onQueryChange={query}
+                onQueryChange={setQuery}
                 genre={genre}
                 onGenreChange={setGenre}
                 sortBy={sortBy}
