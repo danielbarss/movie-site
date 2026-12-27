@@ -21,7 +21,7 @@ function GenrePage({ movies }) {
    <>
   <section className="page__intro">
     <h1>{name}</h1>
-    <p>{genreMovies.length} סרטים בז'אנר הזה</p>
+    <p>{genreMovies.length === 1 ? 'סרט אחד' : `${genreMovies.length} סרטים`} בז'אנר הזה</p>
     <Link className="back-link" to="/genres">
       → לכל הז'אנרים
     </Link>
